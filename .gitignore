@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+.dev.vars
+.secrets/
+node_modules/
+.wrangler/
+dry_run_drafts.json
+*.log
+oauth_start_links.txt

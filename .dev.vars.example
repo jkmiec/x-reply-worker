@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local `wrangler dev`, or set each with `wrangler secret put <NAME>`. Placeholders only.
+TOKEN=change-me-admin-bearer-token
+X_CLIENT_ID=your-x-oauth2-client-id
+X_CLIENT_SECRET=your-x-oauth2-client-secret
+X_BEARER=optional-app-bearer-token
+RD_TOKEN=optional-review-service-token

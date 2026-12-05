@@ -1,0 +1,9 @@
+{
+  "name": "x-reply-poster",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/mention_poll.test.mjs",
+    "dry-run": "node scripts/dry_run_news_mentions.mjs"
+  }
+}
