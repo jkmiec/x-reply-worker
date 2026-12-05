@@ -1,0 +1,33 @@
+name = "x-reply-poster"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "x-reply-poster"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[vars]
+POST_ENABLED = "0"
+REVIEW_SEND = "1"
+CONF_THRESHOLD = "0.7"
+# Live mention polling is off until the owner approves a deploy. Do not flip this
+# without also uncommenting the cron trigger below.
+POLL_ENABLED = "0"
+# Comma-separated. Only @example_news is wired for mention polling.
+POLL_PERSONAS = "news"
+DRAFT_CAP = "10"
+
+[[services]]
+binding = "REVIEW_DESK"
+service = "review-desk"
+
+# Mentions poller — DO NOT enable until the owner approves a deploy.
+# Poll at most every 15 minutes (96 mention reads/day, plus occasional token refresh).
+# After approval, uncomment the two lines below, keep POST_ENABLED = "0",
+# set POLL_ENABLED = "1", then run:
+#   npx wrangler deploy
+# Then confirm /api/health has posting_enabled:false and /api/post still returns 403.
+# [triggers]
+# crons = ["*/15 * * * *"]
